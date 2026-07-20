@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ArrowUpRight } from "lucide-react";
+import { X, ChevronDown, ArrowUpRight } from "lucide-react";
 import { BRAND, NAV_LINKS, CONTACT_INFO } from "../../data/content";
-import MagneticButton from "../ui/MagneticButton";
 
-// Local logo imports
 import groupLogo from "../../assets/logos/logo-group.png";
 import vertikaLogo from "../../assets/logos/logo-kinetic.png";
 
@@ -14,29 +12,18 @@ function DualLogo({ scrolled }) {
     <Link to="/" className="flex items-center group">
       <div
         className={`relative flex bg-pearl/95 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.18)] border border-white/60 overflow-hidden transition-all duration-500 ${
-          scrolled
-            ? "flex-row rounded-2xl"
-            : "flex-col rounded-t-2xl rounded-br-2xl"
+          scrolled ? "flex-row rounded-2xl" : "flex-col rounded-t-2xl rounded-br-2xl"
         }`}
         style={
           !scrolled
-            ? {
-                // angled cut on bottom-left, like the reference card
-                clipPath:
-                  "polygon(0 0, 100% 0, 100% 100%, 22% 100%, 0 78%)",
-              }
+            ? { clipPath: "polygon(0 0, 100% 0, 100% 100%, 22% 100%, 0 78%)" }
             : undefined
         }
       >
-        {/* subtle top sheen */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/50 to-transparent" />
-
-        {/* Group / parent company logo — top slot when stacked */}
         <div
           className={`relative flex items-center justify-center transition-all duration-500 ${
-            scrolled
-              ? "h-12 md:h-14 px-4 md:px-5"
-              : "h-20 md:h-24 px-6 pt-7 pb-2"
+            scrolled ? "h-12 md:h-14 px-4 md:px-5" : "h-20 md:h-24 px-6 pt-7 pb-2"
           }`}
         >
           <img
@@ -47,17 +34,11 @@ function DualLogo({ scrolled }) {
             }`}
           />
         </div>
-
-        {/* Divider — horizontal line when stacked, vertical strip when row */}
         <div
           className={`relative self-center bg-gradient-to-r from-transparent via-ink/25 to-transparent transition-all duration-500 ${
-            scrolled
-              ? "h-8 w-px md:h-9 bg-gradient-to-b"
-              : "h-px w-4/5"
+            scrolled ? "h-8 w-px md:h-9 bg-gradient-to-b" : "h-px w-4/5"
           }`}
         />
-
-        {/* Main brand logo (Vertika) — bottom slot when stacked */}
         <div
           className={`relative flex items-center justify-center transition-all duration-500 ${
             scrolled ? "h-14 md:h-16 px-5 md:px-6" : "h-16 md:h-24 px-6 pt-2 pb-5"
@@ -71,8 +52,6 @@ function DualLogo({ scrolled }) {
             }`}
           />
         </div>
-
-        {/* Cobalt accent bar — like an elevator indicator light */}
         <motion.span
           initial={{ scaleY: 0 }}
           animate={{ scaleY: 1 }}
@@ -87,6 +66,7 @@ function DualLogo({ scrolled }) {
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [expanded, setExpanded] = useState(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -95,7 +75,10 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [location.pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setExpanded(null);
+  }, [location.pathname]);
 
   useEffect(() => {
     if (open) {
@@ -108,6 +91,82 @@ export default function Header() {
       document.body.style.width = "";
     }
   }, [open]);
+
+  // Split nav links into two roughly equal columns
+  const mid = Math.ceil(NAV_LINKS.length / 2);
+  const col1 = NAV_LINKS.slice(0, mid);
+  const col2 = NAV_LINKS.slice(mid);
+
+  const renderItem = (item, i) => {
+    const hasChildren = item.children && item.children.length > 0;
+    const isExpanded = expanded === item.label;
+
+    return (
+      <motion.li
+        key={item.label}
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.05 * i + 0.1 }}
+        className="border-b border-ink/10 pb-3 md:pb-4"
+      >
+        {hasChildren ? (
+          <>
+            <button
+              type="button"
+              onClick={() => setExpanded(isExpanded ? null : item.label)}
+              aria-expanded={isExpanded}
+              className="w-full flex items-center justify-between font-display text-xl md:text-2xl lg:text-3xl text-ink/70 hover:text-ink transition-colors duration-300 text-left"
+            >
+              <span>{item.label}</span>
+              <motion.span
+                animate={{ rotate: isExpanded ? 180 : 0 }}
+                transition={{ duration: 0.3 }}
+                className="text-cobalt shrink-0 ml-3"
+              >
+                <ChevronDown size={20} />
+              </motion.span>
+            </button>
+
+            <AnimatePresence>
+              {isExpanded && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.35, ease: [0.65, 0, 0.35, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="flex flex-col gap-2.5 pt-3 pl-1">
+                    {item.children.map((child) => (
+                      <Link
+                        key={child.label}
+                        to={child.to}
+                        className="group/child flex items-center gap-2 font-body text-xs md:text-sm text-ink/50 hover:text-cobalt transition-colors duration-300 leading-snug"
+                      >
+                        <span className="w-1 h-1 rounded-full bg-cobalt/50 shrink-0 group-hover/child:bg-cobalt transition-colors" />
+                        {child.label}
+                      </Link>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </>
+        ) : (
+          <Link
+            to={item.to}
+            className="flex items-center justify-between font-display text-xl md:text-2xl lg:text-3xl text-ink/70 hover:text-ink transition-colors duration-300"
+          >
+            <span>{item.label}</span>
+            <ArrowUpRight
+              size={18}
+              className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-cobalt hidden md:block"
+            />
+          </Link>
+        )}
+      </motion.li>
+    );
+  };
 
   return (
     <>
@@ -162,11 +221,12 @@ export default function Header() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-[60] bg-pearl overflow-y-auto overscroll-contain"
-            style={{ WebkitOverflowScrolling: "touch", height: "100dvh" }}
+            className="fixed inset-0 z-[60] bg-pearl overflow-hidden"
+            style={{ height: "100dvh" }}
           >
-            <div className="min-h-full w-full flex flex-col container-fluid py-8 md:py-10">
-              <div className="flex items-center justify-between mb-16 md:mb-20">
+            <div className="h-full w-full flex flex-col container-fluid py-6 md:py-8">
+              {/* Top bar: logo + close */}
+              <div className="flex items-center justify-between mb-6 md:mb-10 shrink-0">
                 <DualLogo scrolled={true} />
                 <motion.button
                   aria-label="Close menu"
@@ -179,51 +239,48 @@ export default function Header() {
                 </motion.button>
               </div>
 
-              <nav className="flex flex-col gap-1 flex-1">
-                {NAV_LINKS.map((item, i) => (
-                  <motion.div
-                    key={item.label}
-                    initial={{ opacity: 0, x: 40 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 20 }}
-                    transition={{ duration: 0.5, delay: 0.08 * i + 0.15 }}
-                    className="group border-b border-ink/10 py-3 md:py-4"
-                  >
-                    <Link
-                      to={item.to}
-                      className="flex items-center justify-between font-display text-3xl md:text-5xl text-ink/60 group-hover:text-ink transition-colors duration-300"
-                    >
-                      <span className="relative">
-                        {item.label}
-                        <span className="absolute left-0 -bottom-1 h-px w-0 bg-cobalt transition-all duration-500 group-hover:w-full" />
-                      </span>
-                      <ArrowUpRight
-                        className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-cobalt"
-                        size={28}
-                      />
-                    </Link>
-                  </motion.div>
-                ))}
-              </nav>
+              {/* Section 1 + 2: two nav columns, no scroll */}
+              <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-16 gap-y-2 overflow-hidden">
+                <ul className="flex flex-col justify-start gap-2.5 md:gap-3 overflow-hidden">
+                  {col1.map((item, i) => renderItem(item, i))}
+                </ul>
+                <ul className="flex flex-col justify-start gap-2.5 md:gap-3 overflow-hidden">
+                  {col2.map((item, i) => renderItem(item, i + col1.length))}
+                </ul>
+              </div>
 
+              {/* Section 3: contact / address */}
               <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.6 }}
-                className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 pt-10 border-t border-ink/10 mt-6 pb-6"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4, duration: 0.5 }}
+                className="shrink-0 pt-5 md:pt-6 mt-3 border-t border-ink/10"
               >
-                <div className="font-body text-ink/60 text-sm space-y-1">
-                  <p>{CONTACT_INFO.phone}</p>
-                  <p>{CONTACT_INFO.email}</p>
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-6">
+                  <div className="flex flex-col sm:flex-row sm:gap-8 gap-1.5 font-body text-ink/60 text-xs md:text-sm">
+                    <p>
+                      <span className="text-ink/40 mr-1.5">T:</span>
+                      {CONTACT_INFO.phone}
+                    </p>
+                    <p>
+                      <span className="text-ink/40 mr-1.5">E:</span>
+                      {CONTACT_INFO.email}
+                    </p>
+                    {CONTACT_INFO.address && (
+                      <p>
+                        <span className="text-ink/40 mr-1.5">A:</span>
+                        {CONTACT_INFO.address}
+                      </p>
+                    )}
+                  </div>
+                  <Link
+                    to="/contact"
+                    className="font-ui text-xs uppercase tracking-[0.15em] text-cobalt hover:text-ink transition-colors duration-300 flex items-center gap-1.5 w-fit"
+                  >
+                    Get a Quote
+                    <ArrowUpRight size={14} />
+                  </Link>
                 </div>
-                <MagneticButton
-                  as={Link}
-                  to="/contact"
-                  variant="outline"
-                  className="border-ink/30 text-ink hover:bg-ink hover:text-pearl w-fit"
-                >
-                  Quote
-                </MagneticButton>
               </motion.div>
             </div>
           </motion.div>

@@ -13,8 +13,16 @@ export const NAV_LINKS = [
   { label: "Team", to: "/about#team" },
   { label: "Vision & Mission", to: "/about#vision" },
   { label: "Services", to: "/services" },
+  {
+    label: "Installations",
+    to: "/installations",
+    children: [
+      { label: "Hyundai Elevators, Escalators & Travelators", to: "/installations/hyundai-elevators" },
+      { label: "K-Park Car Parking Systems from Kinetic", to: "/installations/kpark-car-parking" },
+    ],
+  },
   { label: "Our Work", to: "/work" },
-  { label: "Blog", to: "/blog" },
+  { label: "Product", to: "/Product" },
   { label: "Why Choose Us", to: "/#why-choose-us" },
   { label: "Contact", to: "/contact" },
 ];
@@ -23,15 +31,10 @@ export const HERO_SLIDES = [
   {
     id: "01",
     label: "Elevator In Motion",
-    video: "https://videos.pexels.com/video-files/5080921/5080921-uhd_2560_1440_30fps.mp4",
+    video: "https://www.pexels.com/download/video/35274695/",
     poster: "https://images.pexels.com/videos/5080921/-5080921.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
   },
-  {
-    id: "02",
-    label: "Glass Panoramic Lift",
-    video: "https://www.pexels.com/download/video/35274695/",
-    poster: "https://picsum.photos/seed/vertika-hero-2/1920/1080",
-  },
+
 ];
 
 export const SERVICES = [
@@ -118,45 +121,39 @@ export const PRESENCE_CITIES = [
 export const PROJECTS = [
   {
     id: "01",
-    name: "Skyline Residences",
-    location: "Mumbai, Maharashtra",
-    category: "Residential",
-    image: "https://picsum.photos/seed/vertika-project-1/1200/1500",
+    name: "Ansal Plaza",
+    location: "Greater Noida",
+    category: "Shopping Mall",
   },
   {
     id: "02",
-    name: "Orion Business Park",
-    location: "Pune, Maharashtra",
-    category: "Commercial",
-    image: "https://picsum.photos/seed/vertika-project-2/1200/900",
+    name: "L&T Phoenix",
+    location: "Hyderabad",
+    category: "Technology Park",
   },
   {
     id: "03",
-    name: "The Meridian Tower",
-    location: "Bengaluru, Karnataka",
-    category: "Mixed Use",
-    image: "https://picsum.photos/seed/vertika-project-3/1200/1400",
+    name: "Lido Cinema",
+    location: "Bangalore",
+    category: "Cinema Hall",
   },
   {
     id: "04",
-    name: "Harbour View Hospital",
-    location: "Chennai, Tamil Nadu",
+    name: "Kokilaben Ambani Hospital",
+    location: "Mumbai, Maharashtra",
     category: "Healthcare",
-    image: "https://picsum.photos/seed/vertika-project-4/1200/900",
   },
   {
     id: "05",
-    name: "Aster Private Villa",
-    location: "Hyderabad, Telangana",
-    category: "Residential",
-    image: "https://picsum.photos/seed/vertika-project-5/1200/1400",
+    name: "Ansal Plaza",
+    location: "Ludhiana, Punjab",
+    category: "Shopping Mall",
   },
   {
     id: "06",
-    name: "Zenith Logistics Hub",
-    location: "Delhi NCR",
+    name: "Oamxe Plaza",
+    location: "Delhi",
     category: "Industrial",
-    image: "https://picsum.photos/seed/vertika-project-6/1200/900",
   },
 ];
 
@@ -196,20 +193,21 @@ export const TESTIMONIALS = [
   },
 ];
 
-// ---- UPDATED WITH REAL COMPANY DETAILS ----
+// ---- Head office & primary contact details ----
 export const CONTACT_INFO = {
   companyName: "KINETIC HYUNDAI ELEVATOR & MOVEMENT TECHNOLOGIES LTD.",
+  headOfficeLabel: "Pune – Head Office",
+  address: "G-92, D-III Block, MIDC, Chinchwad, Pune - 411 019, Maharashtra, INDIA",
   phone: "+91 7066 660647",
   tollFree: "1800 2330 300",
   inquiryPhone: "+91 20 64108986 / 87",
   email: "info@kinetic-hyundai.com",
-  address: "G-92, D-III Block, MIDC, Chinchwad, Pune - 411 019, Maharashtra, INDIA",
   whatsapp: "https://wa.me/917066660647",
   mapEmbed:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60361.98!2d73.766!3d18.629!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDM3JzQ0LjQiTiA3M8KwNDUnNTcuNiJF!5e0!3m2!1sen!2sin!4v1700000000000",
 };
 
-// ---- NEW: Regional/Area Offices ----
+// ---- Regional / Area Offices ----
 export const REGIONAL_OFFICES = [
   { city: "Bengaluru", phone: "+91 80 42067258" },
   { city: "Chandigarh", phone: "+91 99113 56436" },
@@ -220,4 +218,35 @@ export const REGIONAL_OFFICES = [
   { city: "Jaipur", phone: "+91 99113 56436" },
   { city: "Kolkata", phone: "+91 98753 53190" },
   { city: "Mumbai", phone: "+91 22 29200525" },
+];
+
+// ---- Other Serviced Locations (no dedicated office, but actively serviced) ----
+export const SERVICED_LOCATIONS = [
+  "Agra",
+  "Ahmedabad",
+  "Ahmednagar",
+  "Almora",
+  "Amritsar",
+  "Aurangabad",
+  "Cochin",
+  "Faridabad",
+  "Goa",
+  "Greater NOIDA",
+  "Indore",
+  "Jalgaon",
+  "Jallandhar",
+  "Jamnagar",
+  "Jodhpur",
+  "Ludhiana",
+  "Meerut",
+  "Mohali",
+  "Mysore",
+  "Nagpur",
+  "NOIDA",
+  "Panchkula",
+  "Panipat",
+  "Pantnagar",
+  "Sonepat",
+  "Thirupathi",
+  "Zirakpur",
 ];

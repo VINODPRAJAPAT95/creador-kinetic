@@ -23,7 +23,7 @@ export default function About() {
         >
           <div className="relative aspect-[4/5] overflow-hidden border border-ink/10">
             <motion.img
-              src="https://www.eliteelevators.com/wp-content/uploads/2026/04/how-home-lift-installed.webp"
+              src="https://www.kinetic-hyundai.com/images/home.jpg"
               alt="Kinetic engineers installing and calibrating an elevator system on site"
               initial={{ scale: 1.15 }}
               whileInView={{ scale: 1 }}
